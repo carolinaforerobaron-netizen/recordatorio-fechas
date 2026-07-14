@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fechas importantes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Mis fechas importantes</h1>
+  </header>
+
+  <main>
+    <section id="empty-state" class="empty-state" hidden>
+      <p class="empty-icon">🗓️</p>
+      <p class="empty-text">Todavía no has agregado ninguna fecha.</p>
+      <button type="button" class="btn btn-primary" data-action="open-form">Agregar mi primera fecha</button>
+    </section>
+
+    <section id="proximas-section" hidden>
+      <h2>Próximas</h2>
+      <div id="proximas-list" class="cards-grid"></div>
+    </section>
+
+    <section id="pasadas-section" hidden>
+      <details>
+        <summary id="pasadas-summary">Pasadas</summary>
+        <div id="pasadas-list" class="cards-grid"></div>
+      </details>
+    </section>
+  </main>
+
+  <button type="button" id="btn-add" class="fab" data-action="open-form" title="Agregar fecha" aria-label="Agregar fecha">+</button>
+
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <form id="form-fecha" class="modal">
+      <h2 id="form-title">Nueva fecha</h2>
+      <input type="hidden" id="f-id">
+
+      <label for="f-nombre">Nombre</label>
+      <input type="text" id="f-nombre" placeholder="ej. Cumpleaños mamá" required maxlength="80">
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="f-dia">Día</label>
+          <select id="f-dia" required></select>
+        </div>
+        <div class="form-field">
+          <label for="f-mes">Mes</label>
+          <select id="f-mes" required></select>
+        </div>
+        <div class="form-field">
+          <label for="f-anio">Año <span id="anio-hint" class="hint">(opcional)</span></label>
+          <input type="number" id="f-anio" min="1900" max="2100" placeholder="AAAA">
+        </div>
+      </div>
+
+      <label for="f-categoria">Categoría</label>
+      <select id="f-categoria" required>
+        <option value="cumpleanos">Cumpleaños</option>
+        <option value="cita">Cita</option>
+        <option value="pago">Pago</option>
+        <option value="otro">Otro</option>
+      </select>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="f-recurrente">
+        Se repite cada año
+      </label>
+
+      <label for="f-nota">Nota <span class="hint">(opcional)</span></label>
+      <input type="text" id="f-nota" placeholder="Detalle breve" maxlength="140">
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-action="close-form">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btn-delete" data-action="delete" hidden>Eliminar</button>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
